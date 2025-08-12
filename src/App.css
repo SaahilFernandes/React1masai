@@ -1,0 +1,295 @@
+/* --- BASE STYLES --- */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background-color: #f4f7f9;
+  margin: 0;
+  padding: 1rem;
+}
+
+h1, h2, h3 {
+  color: #333;
+}
+
+.App {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.planning-column, .form-column {
+  flex: 1;
+  min-width: 320px;
+  background-color: #fff;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.live-preview {
+  margin-top: 2rem;
+  padding: 1rem;
+  background-color: #e9f5ff;
+  border: 1px dashed #007bff;
+  border-radius: 8px;
+}
+
+/* --- MOVIE CARD & TAG STYLES --- */
+.movie-card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1rem;
+  max-width: 320px;
+  margin-bottom: 1rem;
+}
+
+.poster {
+  border-radius: 4px;
+}
+
+.poster-small { width: 60px; height: 90px; object-fit: cover; }
+.poster-medium { width: 120px; height: 180px; object-fit: cover; }
+.poster-large { width: 200px; height: 300px; object-fit: cover; }
+
+.tag {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  border-radius: 12px;
+  color: white;
+  font-size: 0.8rem;
+  margin-right: 0.5rem;
+}
+
+/* --- GUEST LIST & COUNTER STYLES --- */
+.guest-list ul {
+  list-style: none;
+  padding: 0;
+}
+.guest-list li {
+  background: #f1f1f1;
+  padding: 0.25rem 0.5rem;
+  margin-bottom: 0.25rem;
+  border-radius: 4px;
+}
+
+.counter-container {
+  margin-top: 1rem;
+}
+
+.counter {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.counter-btn {
+  padding: 0.4rem 0.75rem;
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.counter-btn:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+.counter-value {
+  min-width: 2rem;
+  text-align: center;
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+/* --- FORM & SECTION STYLES --- */
+.form-field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0.75rem;
+}
+.form-field label {
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+  color: #444;
+}
+.form-field input {
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.char-count {
+  font-size: 0.75rem;
+  color: #6b7280;
+  text-align: right;
+}
+
+.section {
+  margin-top: 1rem;
+}
+.section h3 {
+  margin-bottom: 0.5rem;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 0.5rem;
+}
+
+/* --- SLIDESHOW STYLES --- */
+.slideshow-wrapper {
+  margin-bottom: 2rem;
+  padding-top: 1rem;
+}
+
+.slideshow-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: auto;
+}
+
+.slideshow-container .movie-card {
+  width: 280px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease-in-out;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.slideshow-container .movie-poster {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.slideshow-container .movie-card .movie-title {
+  font-size: 1.25rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 0.5rem;
+}
+
+.slideshow-btn {
+  position: absolute;
+  top: 45%;
+  transform: translateY(-50%);
+  background-color: rgba(0, 0, 0, 0.4);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+  transition: background-color 0.2s ease;
+}
+
+.slideshow-btn:hover {
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+.prev-btn {
+  left: -15px;
+}
+
+.next-btn {
+  right: -15px;
+}
+
+.slideshow-dots {
+  text-align: center;
+  padding: 1rem 0 0 0;
+}
+
+.dot {
+  display: inline-block;
+  height: 10px;
+  width: 10px;
+  background-color: #ccc;
+  border-radius: 50%;
+  margin: 0 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.dot.active {
+  background-color: #2563eb;
+}
+
+/* --- SUBMISSION & SAVED PLANS LIST STYLES --- */
+.submit-btn {
+  width: 100%;
+  padding: 0.75rem;
+  font-size: 1rem;
+  font-weight: bold;
+  color: white;
+  background-color: #28a745;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.submit-btn:hover {
+  background-color: #218838;
+}
+
+.saved-plans-section {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid #ddd;
+}
+
+.saved-plans-section h3 {
+  display: inline-block;
+  margin-right: 1rem;
+}
+
+.clear-all-btn {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.8rem;
+  color: white;
+  background-color: #dc3545;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.saved-plans-list {
+  margin-top: 1rem;
+  max-height: 400px;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+}
+
+.saved-plan-card {
+  background-color: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-left: 5px solid #007bff;
+  border-radius: 5px;
+  padding: 0.5rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.saved-plan-card h4 {
+  margin: 0.5rem 0;
+}
+
+.saved-plan-card p {
+  margin: 0.25rem 0;
+  font-size: 0.9rem;
+}
